@@ -40,7 +40,10 @@
   <!-- ---------- QUIZ SCREEN (hidden until Start is clicked) ---------- -->
   <div class="quiz-box hidden" id="quiz-screen">
 
-    <h1>Online Quiz</h1>
+    <div class="quiz-top-row">
+      <h1>Online Quiz</h1>
+      <span class="live-score" id="live-score">⭐ 0</span>
+    </div>
 
     <!-- progress bar showing how far through the quiz the user is -->
     <div class="progress-track">
@@ -50,11 +53,14 @@
     <!-- shows current question number, like "Question 1 of 5" -->
     <p id="question-count"></p>
 
-    <!-- the question text will be shown here -->
-    <h2 id="question-text"></h2>
+    <!-- animatable block: re-renders with a fresh transition on every question -->
+    <div id="question-block">
+      <!-- the question text will be shown here -->
+      <h2 id="question-text"></h2>
 
-    <!-- the 4 answer options (buttons) -->
-    <div id="options"></div>
+      <!-- the 4 answer options (buttons) -->
+      <div id="options"></div>
+    </div>
 
     <!-- tells the user if they were right or wrong -->
     <p id="feedback"></p>
