@@ -19,6 +19,46 @@ body {
   text-align: center;
 }
 
+/* ---------- home / welcome screen ---------- */
+#home-screen p {
+  color: #555555;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 15px 0 25px 0;
+}
+
+#home-screen ul {
+  text-align: left;
+  color: #555555;
+  font-size: 14px;
+  margin: 0 0 25px 0;
+  padding-left: 20px;
+}
+
+#home-screen ul li {
+  margin-bottom: 6px;
+}
+
+#start-btn {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 6px;
+  background-color: #3498db;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#start-btn:hover {
+  background-color: #2980b9;
+}
+
+/* hidden by default, shown/hidden via JS */
+.hidden {
+  display: none;
+}
+
 h1 {
   color: #2c3e50;
   margin-bottom: 10px;
