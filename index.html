@@ -8,7 +8,24 @@
 </head>
 <body>
 
-  <div class="quiz-box">
+  <!-- ---------- HOME / WELCOME SCREEN ---------- -->
+  <div class="quiz-box" id="home-screen">
+
+    <h1>Online Quiz</h1>
+    <p>Test your basic HTML, CSS &amp; JavaScript knowledge!</p>
+
+    <ul>
+      <li>5 multiple-choice questions</li>
+      <li>Pick one answer per question</li>
+      <li>See your final score at the end</li>
+    </ul>
+
+    <button id="start-btn" onclick="startQuiz()">Start Quiz</button>
+
+  </div>
+
+  <!-- ---------- QUIZ SCREEN (hidden until Start is clicked) ---------- -->
+  <div class="quiz-box hidden" id="quiz-screen">
 
     <h1>Online Quiz</h1>
 
@@ -26,7 +43,7 @@
 
     <!-- buttons -->
     <button id="next-btn" onclick="nextQuestion()">Next</button>
-    <button id="restart-btn" onclick="restartQuiz()">Restart Quiz</button>
+    <button id="restart-btn" onclick="goHome()">Back to Home</button>
 
     <!-- final result is shown here at the end -->
     <div id="result"></div>
