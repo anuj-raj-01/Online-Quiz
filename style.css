@@ -1,57 +1,154 @@
 /* ---------- basic page setup ---------- */
+* {
+  box-sizing: border-box;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background-color: #f0f4f8;
+  font-family: 'Poppins', Arial, sans-serif;
+  background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe);
+  background-size: 400% 400%;
+  animation: gradientShift 14s ease infinite;
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 100vh;
   margin: 0;
+  padding: 20px;
+  position: relative;
+  overflow-x: hidden;
 }
 
-/* ---------- the main quiz card ---------- */
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------- floating decorative shapes ---------- */
+.shape {
+  position: fixed;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  filter: blur(2px);
+  pointer-events: none;
+  z-index: 0;
+  animation: floatShape 10s ease-in-out infinite;
+}
+
+.shape1 { width: 160px; height: 160px; top: 8%;  left: 10%; animation-duration: 11s; }
+.shape2 { width: 100px; height: 100px; top: 65%; left: 6%;  animation-duration: 8s;  animation-delay: 1s; }
+.shape3 { width: 220px; height: 220px; top: 15%; right: 8%; animation-duration: 13s; animation-delay: 2s; }
+.shape4 { width: 90px;  height: 90px;  bottom: 8%; right: 14%; animation-duration: 9s; animation-delay: 0.5s; }
+
+@keyframes floatShape {
+  0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+  50%      { transform: translateY(-30px) translateX(15px) rotate(15deg); }
+}
+
+/* ---------- confetti canvas ---------- */
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* ---------- the main quiz card (glassmorphism) ---------- */
 .quiz-box {
-  background-color: #ffffff;
-  width: 400px;
-  padding: 30px;
-  border-radius: 10px;
-  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  width: 430px;
+  max-width: 100%;
+  padding: 38px 34px;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 25px 50px rgba(31, 38, 135, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.2) inset;
   text-align: center;
+  animation: popIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(0.85) translateY(20px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 /* ---------- home / welcome screen ---------- */
+.home-icon {
+  font-size: 54px;
+  margin-bottom: 6px;
+  display: inline-block;
+  animation: bounce 2.4s ease infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
 #home-screen p {
-  color: #555555;
+  color: #5b21b6;
   font-size: 15px;
-  line-height: 1.5;
-  margin: 15px 0 25px 0;
+  line-height: 1.6;
+  margin: 10px 0 22px 0;
+  font-weight: 500;
 }
 
 #home-screen ul {
   text-align: left;
-  color: #555555;
+  color: #4b5563;
   font-size: 14px;
-  margin: 0 0 25px 0;
-  padding-left: 20px;
+  margin: 0 0 28px 0;
+  padding: 18px 20px 18px 36px;
+  background: linear-gradient(135deg, #f5f3ff, #eef2ff);
+  border-radius: 14px;
+  border: 1px solid #e0d9fb;
 }
 
 #home-screen ul li {
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+#home-screen ul li:last-child {
+  margin-bottom: 0;
 }
 
 #start-btn {
-  padding: 12px 28px;
+  padding: 15px 38px;
   border: none;
-  border-radius: 6px;
-  background-color: #3498db;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+  background-size: 200% 200%;
+  animation: buttonGlow 4s ease infinite;
   color: white;
-  font-size: 16px;
-  font-weight: bold;
+  font-family: 'Poppins', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
   cursor: pointer;
+  box-shadow: 0 10px 25px rgba(118, 75, 162, 0.45);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+@keyframes buttonGlow {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
 }
 
 #start-btn:hover {
-  background-color: #2980b9;
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 16px 32px rgba(118, 75, 162, 0.55);
+}
+
+#start-btn:active {
+  transform: translateY(0px) scale(0.98);
 }
 
 /* hidden by default, shown/hidden via JS */
@@ -60,86 +157,170 @@ body {
 }
 
 h1 {
-  color: #2c3e50;
-  margin-bottom: 10px;
+  font-family: 'Baloo 2', 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+  background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---------- progress bar (quiz screen) ---------- */
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background-color: #ece9f7;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 18px 0 10px 0;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #667eea);
+  background-size: 300% 100%;
+  animation: shimmer 3s linear infinite;
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 0% 0%; }
+  100% { background-position: 100% 0%; }
 }
 
 #question-count {
-  color: #888888;
-  font-size: 14px;
+  color: #8b5cf6;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 16px 0;
 }
 
 #question-text {
-  color: #2c3e50;
-  margin-bottom: 20px;
+  color: #1f2937;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 22px;
 }
 
 /* ---------- answer option buttons ---------- */
 #options button {
   display: block;
   width: 100%;
-  padding: 12px;
-  margin: 8px 0;
-  border: 2px solid #dddddd;
-  border-radius: 6px;
-  background-color: #fafafa;
+  padding: 15px 18px;
+  margin: 10px 0;
+  border: 2px solid #e5e0fb;
+  border-radius: 12px;
+  background-color: #fbfaff;
+  font-family: 'Poppins', sans-serif;
   font-size: 15px;
+  color: #374151;
   cursor: pointer;
   text-align: left;
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-#options button:hover {
-  background-color: #eef5ff;
-  border-color: #3498db;
+#options button:hover:not(:disabled) {
+  background-color: #eef0ff;
+  border-color: #a78bfa;
+  transform: translateX(4px) scale(1.01);
+  box-shadow: 0 6px 16px rgba(118, 75, 162, 0.18);
+}
+
+#options button:disabled {
+  cursor: default;
 }
 
 /* colors shown AFTER the user picks an answer */
 .correct {
-  background-color: #d4edda !important;
-  border-color: #28a745 !important;
+  background-color: #d4f8e0 !important;
+  border-color: #22c55e !important;
+  color: #14532d !important;
+  font-weight: 700;
+  animation: correctPulse 0.4s ease;
+}
+
+@keyframes correctPulse {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.03); }
+  100% { transform: scale(1); }
 }
 
 .wrong {
-  background-color: #f8d7da !important;
-  border-color: #dc3545 !important;
+  background-color: #fde0e2 !important;
+  border-color: #ef4444 !important;
+  color: #7f1d1d !important;
+  font-weight: 700;
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%      { transform: translateX(-5px); }
+  75%      { transform: translateX(5px); }
 }
 
 /* ---------- feedback text (Correct! / Wrong!) ---------- */
 #feedback {
-  font-weight: bold;
+  font-weight: 700;
+  font-size: 14px;
   min-height: 20px;
+  margin: 10px 0 4px 0;
 }
 
 /* ---------- Next / Restart buttons ---------- */
 #next-btn, #restart-btn {
-  padding: 10px 20px;
-  margin-top: 10px;
+  padding: 13px 28px;
+  margin-top: 14px;
   border: none;
-  border-radius: 6px;
-  background-color: #3498db;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+  background-size: 200% 200%;
   color: white;
+  font-family: 'Poppins', sans-serif;
   font-size: 15px;
+  font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 8px 20px rgba(118, 75, 162, 0.4);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-position 0.4s ease;
 }
 
 #next-btn:hover, #restart-btn:hover {
-  background-color: #2980b9;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 26px rgba(118, 75, 162, 0.5);
+  background-position: 100% 50%;
 }
 
 /* restart button is hidden until the quiz ends */
 #restart-btn {
   display: none;
-  background-color: #7f8c8d;
+  background: linear-gradient(135deg, #94a3b8, #64748b);
+  box-shadow: 0 8px 20px rgba(100, 116, 139, 0.35);
 }
 
 #restart-btn:hover {
-  background-color: #636e72;
+  box-shadow: 0 14px 26px rgba(71, 85, 105, 0.45);
 }
 
 /* ---------- final result box ---------- */
 #result {
-  margin-top: 15px;
-  font-size: 18px;
-  font-weight: bold;
-  color: #2c3e50;
+  margin-top: 20px;
+  font-size: 21px;
+  font-weight: 800;
+  font-family: 'Baloo 2', sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
