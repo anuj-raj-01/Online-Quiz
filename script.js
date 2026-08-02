@@ -47,6 +47,9 @@ const homeScreenEl    = document.getElementById("home-screen");
 const quizScreenEl    = document.getElementById("quiz-screen");
 const progressFillEl  = document.getElementById("progress-fill");
 const confettiCanvas  = document.getElementById("confetti-canvas");
+const questionBlockEl = document.getElementById("question-block");
+const liveScoreEl     = document.getElementById("live-score");
+const optionLetters   = ["A", "B", "C", "D", "E", "F"];
 
 // ---------- Function to start the quiz from the home screen ----------
 function startQuiz() {
@@ -54,6 +57,7 @@ function startQuiz() {
   quizScreenEl.classList.remove("hidden");
   currentQuestion = 0;
   score = 0;
+  liveScoreEl.textContent = "⭐ 0";
   loadQuestion();
 }
 
@@ -61,7 +65,7 @@ function startQuiz() {
 function loadQuestion() {
   answered = false;
   feedbackEl.textContent = "";
-  resultEl.textContent = "";
+  resultEl.innerHTML = "";
 
   const current = questions[currentQuestion];
 
@@ -78,15 +82,31 @@ function loadQuestion() {
   // clear old option buttons before adding new ones
   optionsEl.innerHTML = "";
 
-  // create a button for each option
+  // create a button for each option, with a lettered badge (A, B, C, D...)
   current.options.forEach(function (optionText, index) {
     const btn = document.createElement("button");
-    btn.textContent = optionText;
+
+    const badge = document.createElement("span");
+    badge.className = "option-badge";
+    badge.textContent = optionLetters[index] || (index + 1);
+
+    const label = document.createElement("span");
+    label.textContent = optionText;
+
+    btn.appendChild(badge);
+    btn.appendChild(label);
+
     btn.onclick = function () {
       checkAnswer(index, btn);
     };
     optionsEl.appendChild(btn);
   });
+
+  // retrigger the slide-in animation for the new question
+  questionBlockEl.style.animation = "none";
+  // eslint-disable-next-line no-unused-expressions
+  questionBlockEl.offsetHeight; // force reflow so the animation restarts
+  questionBlockEl.style.animation = "";
 }
 
 // ---------- STEP 5: Function to check if the selected answer is correct ----------
@@ -104,6 +124,7 @@ function checkAnswer(selectedIndex, selectedBtn) {
     feedbackEl.textContent = "Correct!";
     feedbackEl.style.color = "#28a745";
     score++;
+    liveScoreEl.textContent = "⭐ " + score;
   } else {
     // user chose the wrong answer
     selectedBtn.classList.add("wrong");
@@ -148,7 +169,40 @@ function showResult() {
   nextBtn.style.display = "none";
   restartBtn.style.display = "inline-block";
 
-  resultEl.textContent = "You scored " + score + " out of " + questions.length + "!";
+  const percent = Math.round((score / questions.length) * 100);
+  const radius = 52;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference - (percent / 100) * circumference;
+
+  let message = "Keep practicing — you'll get there!";
+  if (percent === 100) message = "Perfect score! Outstanding! 🌟";
+  else if (percent >= 80) message = "Great job! Almost flawless! 🎉";
+  else if (percent >= 50) message = "Nice work! Solid effort! 👍";
+
+  resultEl.innerHTML =
+    '<div class="score-ring-wrap">' +
+      '<svg width="130" height="130" viewBox="0 0 130 130">' +
+        '<defs>' +
+          '<linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#667eea" />' +
+            '<stop offset="50%" stop-color="#764ba2" />' +
+            '<stop offset="100%" stop-color="#f093fb" />' +
+          '</linearGradient>' +
+        '</defs>' +
+        '<circle class="score-ring-bg" cx="65" cy="65" r="' + radius + '"></circle>' +
+        '<circle class="score-ring-fill" cx="65" cy="65" r="' + radius + '" ' +
+          'stroke-dasharray="' + circumference + '" stroke-dashoffset="' + circumference + '"></circle>' +
+        '<text x="65" y="72" text-anchor="middle" class="score-ring-percent">' + percent + '%</text>' +
+      '</svg>' +
+    '</div>' +
+    '<div class="score-text">You scored ' + score + ' out of ' + questions.length + '!</div>' +
+    '<div class="score-subtext">' + message + '</div>';
+
+  // animate the ring filling in shortly after it's added to the page
+  const ringFill = resultEl.querySelector(".score-ring-fill");
+  requestAnimationFrame(function () {
+    ringFill.style.strokeDashoffset = offset;
+  });
 
   launchConfetti();
 }
@@ -211,6 +265,8 @@ function goHome() {
   nextBtn.style.display = "inline-block";
   restartBtn.style.display = "none";
   progressFillEl.style.width = "0%";
+  liveScoreEl.textContent = "⭐ 0";
+  resultEl.innerHTML = "";
   quizScreenEl.classList.add("hidden");
   homeScreenEl.classList.remove("hidden");
 }
