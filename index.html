@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Quiz Web-Application</title>
+  <!-- link to our CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="quiz-box">
+
+    <h1>Online Quiz</h1>
+
+    <!-- shows current question number, like "Question 1 of 5" -->
+    <p id="question-count"></p>
+
+    <!-- the question text will be shown here -->
+    <h2 id="question-text"></h2>
+
+    <!-- the 4 answer options (buttons) -->
+    <div id="options"></div>
+
+    <!-- tells the user if they were right or wrong -->
+    <p id="feedback"></p>
+
+    <!-- buttons -->
+    <button id="next-btn" onclick="nextQuestion()">Next</button>
+    <button id="restart-btn" onclick="restartQuiz()">Restart Quiz</button>
+
+    <!-- final result is shown here at the end -->
+    <div id="result"></div>
+
+  </div>
+
+  <!-- link to our JavaScript file (kept at the bottom so HTML loads first) -->
+  <script src="script.js"></script>
+</body>
+</html>
