@@ -3,14 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <title>Online Quiz Web-Application</title>
+  <!-- Google Fonts: Poppins for body text, Baloo 2 for playful headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- link to our CSS file -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+  <!-- ---------- decorative floating background shapes ---------- -->
+  <div class="shape shape1"></div>
+  <div class="shape shape2"></div>
+  <div class="shape shape3"></div>
+  <div class="shape shape4"></div>
+
+  <!-- ---------- confetti canvas (used only when the quiz finishes) ---------- -->
+  <canvas id="confetti-canvas"></canvas>
+
   <!-- ---------- HOME / WELCOME SCREEN ---------- -->
   <div class="quiz-box" id="home-screen">
 
+    <div class="home-icon">🧠</div>
     <h1>Online Quiz</h1>
     <p>Test your basic HTML, CSS &amp; JavaScript knowledge!</p>
 
@@ -20,7 +33,7 @@
       <li>See your final score at the end</li>
     </ul>
 
-    <button id="start-btn" onclick="startQuiz()">Start Quiz</button>
+    <button id="start-btn" onclick="startQuiz()">Start Quiz 🚀</button>
 
   </div>
 
@@ -28,6 +41,11 @@
   <div class="quiz-box hidden" id="quiz-screen">
 
     <h1>Online Quiz</h1>
+
+    <!-- progress bar showing how far through the quiz the user is -->
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
 
     <!-- shows current question number, like "Question 1 of 5" -->
     <p id="question-count"></p>
@@ -42,8 +60,8 @@
     <p id="feedback"></p>
 
     <!-- buttons -->
-    <button id="next-btn" onclick="nextQuestion()">Next</button>
-    <button id="restart-btn" onclick="goHome()">Back to Home</button>
+    <button id="next-btn" onclick="nextQuestion()">Next →</button>
+    <button id="restart-btn" onclick="goHome()">🏠 Back to Home</button>
 
     <!-- final result is shown here at the end -->
     <div id="result"></div>
@@ -54,3 +72,4 @@
   <script src="script.js"></script>
 </body>
 </html>
+
