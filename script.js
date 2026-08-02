@@ -45,6 +45,8 @@ const nextBtn         = document.getElementById("next-btn");
 const restartBtn      = document.getElementById("restart-btn");
 const homeScreenEl    = document.getElementById("home-screen");
 const quizScreenEl    = document.getElementById("quiz-screen");
+const progressFillEl  = document.getElementById("progress-fill");
+const confettiCanvas  = document.getElementById("confetti-canvas");
 
 // ---------- Function to start the quiz from the home screen ----------
 function startQuiz() {
@@ -62,6 +64,10 @@ function loadQuestion() {
   resultEl.textContent = "";
 
   const current = questions[currentQuestion];
+
+  // update the progress bar to reflect how far through the quiz we are
+  const progressPercent = (currentQuestion / questions.length) * 100;
+  progressFillEl.style.width = progressPercent + "%";
 
   // show "Question 1 of 5" style text
   questionCountEl.textContent = "Question " + (currentQuestion + 1) + " of " + questions.length;
@@ -134,6 +140,7 @@ function nextQuestion() {
 
 // ---------- STEP 7: Function to show the final score ----------
 function showResult() {
+  progressFillEl.style.width = "100%";
   questionCountEl.textContent = "";
   questionTextEl.textContent = "";
   optionsEl.innerHTML = "";   // clears all old answer buttons before adding new one
@@ -142,12 +149,68 @@ function showResult() {
   restartBtn.style.display = "inline-block";
 
   resultEl.textContent = "You scored " + score + " out of " + questions.length + "!";
+
+  launchConfetti();
+}
+
+// ---------- Confetti celebration (plays once the quiz is finished) ----------
+function launchConfetti() {
+  const ctx = confettiCanvas.getContext("2d");
+  confettiCanvas.width = window.innerWidth;
+  confettiCanvas.height = window.innerHeight;
+
+  const colors = ["#667eea", "#764ba2", "#f093fb", "#4facfe", "#22c55e", "#facc15"];
+  const pieces = [];
+  const pieceCount = 120;
+
+  for (let i = 0; i < pieceCount; i++) {
+    pieces.push({
+      x: Math.random() * confettiCanvas.width,
+      y: -20 - Math.random() * confettiCanvas.height * 0.5,
+      size: 6 + Math.random() * 6,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      speedY: 2 + Math.random() * 3,
+      speedX: (Math.random() - 0.5) * 2,
+      rotation: Math.random() * 360,
+      spin: (Math.random() - 0.5) * 10
+    });
+  }
+
+  let frame = 0;
+  const totalFrames = 220; // roughly a few seconds at 60fps
+
+  function draw() {
+    frame++;
+    ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+    pieces.forEach(function (p) {
+      p.x += p.speedX;
+      p.y += p.speedY;
+      p.rotation += p.spin;
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.rotation * Math.PI) / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+      ctx.restore();
+    });
+
+    if (frame < totalFrames) {
+      requestAnimationFrame(draw);
+    } else {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    }
+  }
+
+  draw();
 }
 
 // ---------- STEP 8: Function to go back to the home screen ----------
 function goHome() {
   nextBtn.style.display = "inline-block";
   restartBtn.style.display = "none";
+  progressFillEl.style.width = "0%";
   quizScreenEl.classList.add("hidden");
   homeScreenEl.classList.remove("hidden");
 }
