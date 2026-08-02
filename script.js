@@ -43,6 +43,17 @@ const feedbackEl      = document.getElementById("feedback");
 const resultEl        = document.getElementById("result");
 const nextBtn         = document.getElementById("next-btn");
 const restartBtn      = document.getElementById("restart-btn");
+const homeScreenEl    = document.getElementById("home-screen");
+const quizScreenEl    = document.getElementById("quiz-screen");
+
+// ---------- Function to start the quiz from the home screen ----------
+function startQuiz() {
+  homeScreenEl.classList.add("hidden");
+  quizScreenEl.classList.remove("hidden");
+  currentQuestion = 0;
+  score = 0;
+  loadQuestion();
+}
 
 // ---------- STEP 4: Function to display a question on the screen ----------
 function loadQuestion() {
@@ -125,7 +136,7 @@ function nextQuestion() {
 function showResult() {
   questionCountEl.textContent = "";
   questionTextEl.textContent = "";
-  optionsEl.innerHTML = "";
+  optionsEl.innerHTML = "";   // clears all old answer buttons before adding new one
   feedbackEl.textContent = "";
   nextBtn.style.display = "none";
   restartBtn.style.display = "inline-block";
@@ -133,14 +144,13 @@ function showResult() {
   resultEl.textContent = "You scored " + score + " out of " + questions.length + "!";
 }
 
-// ---------- STEP 8: Function to restart the quiz from the beginning ----------
-function restartQuiz() {
-  currentQuestion = 0;
-  score = 0;
+// ---------- STEP 8: Function to go back to the home screen ----------
+function goHome() {
   nextBtn.style.display = "inline-block";
   restartBtn.style.display = "none";
-  loadQuestion();
+  quizScreenEl.classList.add("hidden");
+  homeScreenEl.classList.remove("hidden");
 }
 
-// ---------- STEP 9: Load the first question when the page opens ----------
-loadQuestion();
+// ---------- STEP 9: Show the home screen when the page opens ----------
+// (the quiz itself starts only when the user clicks "Start Quiz")
